@@ -89,7 +89,6 @@ A patch response contains the complete state of the mixer, used to initialize th
 | `00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00` | Channel solo |
 | `00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00` | |
 | `32 32 00 64 32 32 32 32 32 32 32 32 32 32 32 32 32 32` | Channel pan |
-| `00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00` | |
 | `00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00` | Channel EQ Off |
 | `1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e` | Channel EQ High gain |
 | `30 30 30 30 30 30 30 30 3b 30 30 30 30 30 30 30 30 30` | Channel EQ Mid frequency |
