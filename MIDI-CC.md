@@ -4,8 +4,9 @@ For channel strip controls, the MIDI Channel (CH) is the number of the strip. Fo
 
 Most controls for the master fader are combined into one MIDI CC, with different CH for each control.
 
-The table below shows known MIDI CC and CH combinations. Value shows the channel mapping if applicable.
 
+## Map
+The table below shows known MIDI CC and CH combinations. Value shows the channel mapping if applicable.
 
 CC | Description | CH | Value | Min | Max
 -- | -- | -- | -- | -- | --
@@ -44,6 +45,10 @@ CC | Description | CH | Value | Min | Max
 71 | E Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
 72 | F Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
 73 | F Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+78 | EFX 1 Type | 1 | hall1,hall2,room1,plate,church,drumamb,gaterev,vocal1,vocal2,vocal3 | 0 | 9
+78 | EFX 2 Type | 2 | hall3,room2,spring,delay,analog,ppdly,vocal4,chorus1,chorus2,cho_dly | 0 | 9
+78 | EFX Parameter 1 | 5+6=efx1; 7+8=efx2 | uint16 (odd=MSB lshift 7; even=LSB) | |
+78 | EFX Parameter 2 | 13+14=efx1; 15+16=efx2 | uint16 (odd=MSB lshift 7; even=LSB) | |
 80 | EFX Return mute | 5=1;6;=2 |   | 0 | 1
 80 | EFX Return solo | 9=1;10=2 |   | 0 | 1
 80 | EFX Return strips   Master | 13=Master | 0=-inf; 120=+10dB |   |  
@@ -59,3 +64,7 @@ CC | Description | CH | Value | Min | Max
 87 | Recorder Playback | 9 | 0=off;1=play;2=pause;3=armed;4=recpause;5=recording | 0 | 3
 88 | Recorder Timestamp | 10=h;11=min;12=sec;13-16=remaining |   |   |  
 89 | Recorder Status | 10 | 9=nochannel |   |  
+
+
+## Data types
+| Type | Mapping |
