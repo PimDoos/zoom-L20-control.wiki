@@ -45,8 +45,8 @@ CC | Description | CH | Value | Min | Max
 71 | E Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
 72 | F Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
 73 | F Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
-78 | EFX 1 Type | 1 | hall1,hall2,room1,plate,church,drumamb,gaterev,vocal1,vocal2,vocal3 | 0 | 9
-78 | EFX 2 Type | 2 | hall3,room2,spring,delay,analog,ppdly,vocal4,chorus1,chorus2,cho_dly | 0 | 9
+78 | EFX 1 Type | 1 | efx1 types | 0 | 9
+78 | EFX 2 Type | 2 | efx2 types | 0 | 9
 78 | EFX Parameter 1 | 5+6=efx1; 7+8=efx2 | uint16 (odd=MSB lshift 7; even=LSB) | |
 78 | EFX Parameter 2 | 13+14=efx1; 15+16=efx2 | uint16 (odd=MSB lshift 7; even=LSB) | |
 80 | EFX Return mute | 5=1;6;=2 |   | 0 | 1
@@ -68,3 +68,39 @@ CC | Description | CH | Value | Min | Max
 
 ## Data types
 | Type | Mapping |
+
+## Effects
+
+### Parameters
+EFX Parameters are Unsigned 16-bit integers calculated using two Midi CC values.
+Value 1 (even channel) is the MSB. This value is bit-shifted 7 bits to the left.
+Value 2 (odd channel) is the LSB. Only the right 7 bits are used.
+Parameters values have a 1:1 ratio.
+
+### EFX 1 Types
+| Number | Name | Parameter 1 | Parameter 2 |
+| ------ | ---- | ----------- | ----------- |
+0 | Hall 1 | Tone (0-100) | Decay (0-100)
+1 | Hall 2 | Tone (0-100) | Decay (0-100)
+2 | Room 1 | Tone (0-100) | Decay (0-100)
+3 | Plate | Tone (0-100) | Decay (0-100)
+4 | Church | Tone (0-100) | Decay (0-100)
+5 | Drumamb | Tone (0-100) | Decay (0-100)
+6 | Gaterev | Tone (0-100) | Decay (0-100)
+7 | Vocal 1 | Time (0-500 ms) | Decay (0-100)
+8 | Vocal 2 | Time (0-500 ms) | Decay (0-100)
+9 | Vocal 3 | Time (0-500 ms) | Decay (0-100)
+
+#### EFX 2 Types
+| Number | Name | Parameter 1 | Parameter 2 |
+| ------ | ---- | ----------- | ----------- |
+0 | Hall 3 | Tone (0-100) | Decay (0-34)
+1 | Room 2 | Tone (0-100) | Decay (0-29)
+2 | Spring | Tone (0-100) | Decay (0-29)
+3 | Delay | Time (0-1000 ms) | Feedback (0-100)
+4 | Analog | Time (0-1000 ms) | Feedback (0-100)
+5 | P-P Dly | Time (0-1000 ms) | Feedback (0-100)
+6 | Vocal 4 | Time (0-330 ms) | Decay (0-29)
+7 | Chorus 1 | Tone (0-100) | Rate (0-49)
+8 | Chorus 2 | Tone (0-100) | Rate (0-24)
+9 | Cho+Dly | Time (0-800 ms) | Rate (0-49)
