@@ -55,19 +55,41 @@ CC | Description | CH | Value | Min | Max
 81 | EFX Return Strips A-D | A 1-4; B5-8; C9-12;   D13-16; | 0=-inf; 120=+10dB |   |  
 82 | EFX Return Strips E-F | E1-4;F5-9 |   |   |  
 83 | Monitor A-F Level | CH1=A;CH6=F | 0=-inf; 118=+15dB | 0 | 118
-84 | Master Level | 11 |   | 0 | 120
-84 | Master Mute | 10 |   | 0 | 1
-84 | Master Record | 9 | 0=off;1=play;2=record |   |  
-85 |   |   |   |   |  
+84 | Master Level | 11 | 0=-inf; 120=+10dB | 0 | 120
+84 | Master Mute | 10 | 1=mute;0=on | 0 | 1
+84 | Master Record | 9 | 0=off;1=play;2=record | 0 | 2
+85 | Master G-EQ On | 16 | 0=off; 1=on; | 0 | 1
+85 | Master G-EQ | 1-15 | 0=-15db;60=+15dB  | 0 | 60
 86 | Preset | 11 | 0=P1 |   |  
 87 | Fader mode | 6 | 0=Master; 1=A;6=F |   |  
 87 | Recorder Playback | 9 | 0=off;1=play;2=pause;3=armed;4=recpause;5=recording | 0 | 3
+88 | BPM | 3+4 | unpack unknown | |
 88 | Recorder Timestamp | 10=h;11=min;12=sec;13-16=remaining |   |   |  
 89 | Recorder Status | 10 | 9=nochannel |   |  
 
+## Master EQ
 
-## Data types
-| Type | Mapping |
+The master EQ CC (85) consists of 15 band faders and one ON/OFF toggle.
+The EQ bands follow a fixed set of numbers multiplied by increasing powers of 10: 25, 40, 63, 100, 160
+
+| Channel | Frequency | 
+| ------- | --------- |
+1 | 25 Hz
+2 | 40 Hz
+3 | 63 Hz
+4 | 100 Hz
+5 | 160 Hz
+6 | 250 Hz
+7 | 400 Hz
+8 | 630 Hz
+9 | 1 kHz
+10 | 1.6 kHz
+11 | 2.5 kHz
+12 | 4 kHz
+13 | 6.3 kHz
+14 | 10 kHz
+15 | 16 kHz
+16 | ON/OFF
 
 ## Effects
 
@@ -91,7 +113,7 @@ Parameters values have a 1:1 ratio.
 8 | Vocal 2 | Time (0-500 ms) | Decay (0-100)
 9 | Vocal 3 | Time (0-500 ms) | Decay (0-100)
 
-#### EFX 2 Types
+### EFX 2 Types
 | Number | Name | Parameter 1 | Parameter 2 |
 | ------ | ---- | ----------- | ----------- |
 0 | Hall 3 | Tone (0-100) | Decay (0-34)
