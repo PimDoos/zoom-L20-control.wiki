@@ -7,7 +7,7 @@ Most controls for the master fader are combined into one MIDI CC, with different
 The table below shows known MIDI CC and CH combinations. Value shows the channel mapping if applicable.
 
 
-CC |   | CH | Value | Min | Max
+CC | Description | CH | Value | Min | Max
 -- | -- | -- | -- | -- | --
 4 | Strip 17-20 USB Mode | 1=17-18; 3=19-20 | 0=line;1=usb | | 
 8 | Strip 1-16 Record | Strip | 0=off;1=play;2=record |   |  
