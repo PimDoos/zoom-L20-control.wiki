@@ -104,12 +104,12 @@ A patch response contains the complete state of the mixer, used to initialize th
 | `51 26 3f 3f 3f 34 3f 3f 3f 3f 00 3f 3f 00 3f 00 3f 47` | Fader Level D |
 | `51 26 3f 3f 3f 34 3f 3f 3f 3f 00 3f 3f 00 3f 00 3f 47` | Fader Level E |
 | `51 26 3f 3f 3f 34 3f 3f 3f 3f 00 3f 3f 00 3f 00 3f 47` | Fader Level F |
-| `09 03 01 7e 05 2b 00 32 00 36 00 00 00 00` | |
+| `09 03 01 7e 05 2b 00 32 00 36 00 00 00 00` | EFX1/2 Settings (Type, Parameter1, Parameter 2,  |
 | `52 52 52 52 52 52 52 52 52 52 52 52 52 52` | EFX1/2 Returns (Master, A-F) | 
 | `00` | Master Record |
 | `00` | Master Mute |
 | `4e 3b 38 31 29 53 52` | Output level (Master, A-F)|
-| `00` | |
+| `00` | Master EQ ON|
 | `1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e` | G-EQ |
 | `01 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 03 5d 00 00 08 03` | |
 | `00 00 00 00` | Recorder position (day, hour, minute, second) |
