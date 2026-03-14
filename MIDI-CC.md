@@ -9,10 +9,11 @@ The table below shows known MIDI CC and CH combinations. Value shows the channel
 
 CC |   | CH | Value | Min | Max
 -- | -- | -- | -- | -- | --
+4 | Strip 17-20 USB Mode | 1=17-18; 3=19-20 | 0=line;1=usb | | 
 8 | Strip 1-16 Record | Strip | 0=off;1=play;2=record |   |  
 9 | Strip 17-20 Record | 1=17-18;3=19-20 | 0=off;1=play;2=record |   |  
-10 |   |   |   |   |  
-11 |   |   |   |   |  
+10 | Strip 1-16 Phase | 0=normal;1=inverted |   | 
+11 | Strip 17-20 Phase | 0=normal;1=inverted |   |
 12 | Strip 1-16 Pan | Strip | 0=L;50=C;100;R | 0 | 100
 13 | Strip 17-20 Pan | 1=17-18;3=19-20 | 0=L;50=C;100=R | 0 | 100
 14 | Strip 1-16 EQ Off | Strip | 0=On;1=EQ Off | 0 | 1
