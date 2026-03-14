@@ -1,0 +1,60 @@
+The L-20 Control uses MIDI CC (Control Change) for almost every control in the app. The app requests a control change and the L-20 responds with a control change with the updated value if it was successful.
+
+For channel strip controls, the MIDI Channel (CH) is the number of the strip. For strip 17/18 and 19/20, the MIDI CH is the number of the strip minus 16, and the CC number is raised by one.
+
+Most controls for the master fader are combined into one MIDI CC, with different CH for each control.
+
+The table below shows known MIDI CC and CH combinations. Value shows the channel mapping if applicable.
+
+
+CC |   | CH | Value | Min | Max
+-- | -- | -- | -- | -- | --
+8 | Strip 1-16 Record | Strip | 0=off;1=play;2=record |   |  
+9 | Strip 17-20 Record | 1=17-18;3=19-20 | 0=off;1=play;2=record |   |  
+10 |   |   |   |   |  
+11 |   |   |   |   |  
+12 | Strip 1-16 Pan | Strip | 0=L;50=C;100;R | 0 | 100
+13 | Strip 17-20 Pan | 1=17-18;3=19-20 | 0=L;50=C;100=R | 0 | 100
+14 | Strip 1-16 EQ Off | Strip | 0=On;1=EQ Off | 0 | 1
+20 | Strip 1-16 EQ High   gain | Strip | 0=-15dB;60=+15dB | 0 | 60
+24 | Strip 1-16 EQ Mid   freq | Strip | 0=100Hz;96=8000Hz | 0 | 96
+26 | Strip 1-16 EQ Mid   Gain | Strip | 0=-15dB;60=+15dB | 0 | 60
+44 | Strip 1-16 EQ Low   gain | Strip | 0=-15dB;60=+15dB | 0 | 60
+46 | Strip 1-16 EQ Low-cut | Strip | 0=off;56=600Hz | 0 | 56
+48 | Strip 1-16 Mute | Strip | 1=mute;0=on | 0 | 1
+49 | Strip 17-20 Mute | 1=17-18;3=19-20 | 1=mute;0=on | 0 | 1
+50 | Strip 1-16 Solo | Strip | 1=solo;0=normal | 0 | 1
+51 | Strip 17-20 Solo | 1=17-18;3=19-20 | 1=solo;0=normal | 0 | 1
+52 | Strip 1-16 EFX1 Level | Strip | 0=-inf;60=+10dB | 0 | 60
+53 | Strip 17-20 EFX1   Level | 1=17-18;3=19-20 | 0=-inf;60=+10dB | 0 | 60
+54 | Strip 1-16 EFX2 Level |   | 0=-inf;60=+10dB | 0 | 60
+55 | Strip 17-20 EFX2   Level |   | 0=-inf;60=+10dB | 0 | 60
+60 | Master Strip 1-16   Level |   | 0=-inf; 120=+10dB | 0 | 120
+61 | Master Strip 17-20   Level |   | 0=-inf; 120=+10dB | 0 | 120
+62 | A Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
+63 | A Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+64 | B Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
+65 | B Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+66 | C Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
+67 | C Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+68 | D Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
+69 | D Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+70 | E Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
+71 | E Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+72 | F Strip 1-16 Level |   | 0=-inf; 120=+10dB | 0 | 120
+73 | F Strip 17-20 Level |   | 0=-inf; 120=+10dB | 0 | 120
+80 | EFX Return mute | 5=1;6;=2 |   | 0 | 1
+80 | EFX Return solo | 9=1;10=2 |   | 0 | 1
+80 | EFX Return strips   Master | 13=Master | 0=-inf; 120=+10dB |   |  
+81 | EFX Return Strips A-D | A 1-4; B5-8; C9-12;   D13-16; | 0=-inf; 120=+10dB |   |  
+82 | EFX Return Strips E-F | E1-4;F5-9 |   |   |  
+83 | Monitor A-F Level | CH1=A;CH6=F | 0=-inf; 118=+15dB | 0 | 118
+84 | Master Level | 11 |   | 0 | 120
+84 | Master Mute | 10 |   | 0 | 1
+84 | Master Record | 9 | 0=off;1=play;2=record |   |  
+85 |   |   |   |   |  
+86 | Preset | 11 | 0=P1 |   |  
+87 | Fader mode | 6 | 0=Master; 1=A;6=F |   |  
+87 | Recorder Playback | 9 | 0=off;1=play;2=pause;3=armed;4=recpause;5=recording | 0 | 3
+88 | Recorder Timestamp | 10=h;11=min;12=sec;13-16=remaining |   |   |  
+89 | Recorder Status | 10 | 9=nochannel |   |  
