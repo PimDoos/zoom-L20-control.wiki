@@ -162,6 +162,17 @@ Colors:
 | `F7` | SysEx end |
 
 
+### Recorder filename changed
+| Byte | Description |
+| ---- | ----------- |
+| `F0 52` | SysEx Zoom Corporation |
+| `00 00 31 00` | Change recorder filename |
+| `0E` | Length |
+| `00` | Delimiter |
+| `32 36 30 33 30 39 5F 31 37 32 36 32 33 0` |
+| `BF F7` | End SysEx |
+
+
 
 
 
