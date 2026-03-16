@@ -116,7 +116,9 @@ A patch response contains the complete state of the mixer, used to initialize th
 | `00 3a 01 26` | Recorder time remaining (day, hour, minute, second) |
 | `01 01 01 00 00 00` | |
 | `32 35 30 37 32 39 5f 32 30 35 37 32 37 00` | Recorder file name |
-| `00 01 01 8f` | |
+| `00 01` | |
+| `01` | Folder number |
+| `8f` | |
 | `F7` | SysEx End |
 
 
