@@ -66,6 +66,7 @@ CC | Description | CH | Value | Min | Max
 88 | BPM | 3+4 | unpack unknown | |
 88 | Recorder Timestamp | 10=h;11=min;12=sec;13-16=remaining |   |   |  
 89 | Recorder Status | 10 | 9=nochannel |   |  
+89 | Recorder Format | 2 | 0=16bit; 1=24bit | |
 
 ## Master EQ
 
