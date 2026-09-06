@@ -40,8 +40,8 @@ Channel Peaks show the current input volume of a channel.
 | `00 14 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00` | Pre-fader levels strip 1-20 |
 | `00 00 00 00` | Pre-fader levels FX Return 1+2 (stereo)
 | `00 14 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00` | Post-fader levels strip 1-20 |
-| `00 00 00 00` | Post-fader levels FX Return 1+2 (stereo)
 | `02 02` | Master level (stereo) |
+| `00 00 00 00` | Post-fader levels FX Return 1+2 (stereo)
 
 Levels are constructed with a bitmask:
 
